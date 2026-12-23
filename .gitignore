@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+/FQA/
+spikes/results/
+out/
+data/
+logs/

@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/out
+**/data
+**/.env
+FQA
+spikes
+apps/desktop/src
+apps/desktop/resources

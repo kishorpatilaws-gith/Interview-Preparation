@@ -1,0 +1,26 @@
+{
+  "name": "interview-assistance-spikes",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Phase 0 spikes: capture exclusion, audio + STT latency, Claude latency, hotkeys, FQA PDF",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.renderer.json && node scripts/copy-static.mjs",
+    "lab": "npm run build && node scripts/run-electron.mjs",
+    "lab:auto": "npm run build && node scripts/run-electron.mjs --auto",
+    "llm": "npm run build && node dist/llm/latency.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.3.0",
+    "marked": "18.1.2",
+    "uiohook-napi": "1.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "electron": "44.9.3",
+    "typescript": "7.0.2"
+  },
+  "allowScripts": {
+    "uiohook-napi": false
+  }
+}

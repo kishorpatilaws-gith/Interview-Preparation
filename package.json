@@ -1,0 +1,22 @@
+{
+  "name": "interview-assistance",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/desktop",
+    "dev:demo": "npm run dev:demo -w apps/desktop",
+    "build": "npm run build -w apps/desktop",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "allowScripts": {
+    "uiohook-napi": false,
+    "esbuild": false,
+    "electron-winstaller": false
+  },
+  "overrides": {
+    "katex": "0.18.10"
+  }
+}

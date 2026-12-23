@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' wss://api.deepgram.com; img-src 'self' data:">
+  <title>Phase 0 lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="lab.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Phase 0 lab</h1>
+    <button id="save-results">Save results</button>
+    <span id="save-status" class="muted"></span>
+  </header>
+
+  <main>
+    <section>
+      <h2>1 · Hidden from screen-share</h2>
+      <p class="muted">The magenta box at the top right is the probe. You should see it, but screen captures and shares shouldn't.</p>
+      <div class="row">
+        <button id="capture-run">Run automatic test</button>
+        <label><input type="checkbox" id="capture-protect" checked> Protection on</label>
+      </div>
+      <div id="capture-result" class="result"></div>
+      <details>
+        <summary>Manual checks: share your whole screen in each app with protection on; tick it if the probe is missing for the viewer</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-check="zoom"> Zoom (share screen)</label></li>
+          <li><label><input type="checkbox" data-check="teams"> Microsoft Teams (share screen)</label></li>
+          <li><label><input type="checkbox" data-check="meet-chrome"> Google Meet in Chrome (entire screen)</label></li>
+          <li><label><input type="checkbox" data-check="obs"> OBS display capture</label></li>
+          <li><label><input type="checkbox" data-check="snipping-tool"> Snipping Tool (Win+Shift+S)</label></li>
+          <li><label><input type="checkbox" data-check="printscreen"> Print Screen key</label></li>
+        </ul>
+      </details>
+    </section>
+
+    <section>
+      <h2>2 · Audio capture + live transcript</h2>
+      <div class="row">
+        <button id="audio-start">Start</button>
+        <button id="audio-stop" disabled>Stop</button>
+        <button id="audio-selftest">Self-test (plays a short, quiet tone)</button>
+      </div>
+      <div class="meters">
+        <div><span class="who you">You · mic</span><meter id="meter-you" min="0" max="0.2" value="0"></meter><span id="dev-you" class="muted"></span></div>
+        <div><span class="who them">Them · system audio</span><meter id="meter-them" min="0" max="0.2" value="0"></meter><span id="dev-them" class="muted"></span></div>
+      </div>
+      <div id="selftest-result" class="result"></div>
+      <p id="stt-status" class="muted"></p>
+      <div class="transcripts">
+        <div><h3 class="who you">You</h3><div id="tx-you" class="tx"></div></div>
+        <div><h3 class="who them">Them</h3><div id="tx-them" class="tx"></div></div>
+      </div>
+      <table id="stt-stats"></table>
+      <p class="muted">Latency = time from the end of the last spoken word to its transcript arriving. Play a podcast or video for "Them" and talk for "You".</p>
+    </section>
+
+    <section>
+      <h2>3 · Hotkeys</h2>
+      <table id="hotkey-table"></table>
+      <p>Push-to-talk (<code id="ptt-key"></code>): <span id="ptt-state">…</span></p>
+      <details>
+        <summary>Conflict checks: while this lab is open the shortcuts are captured system-wide</summary>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-check="conflict-teams-ctrl-enter"> In a Teams chat, Ctrl+Enter no longer sends (conflict confirmed)</label></li>
+          <li><label><input type="checkbox" data-check="conflict-slack-ctrl-enter"> In Slack, Ctrl+Enter no longer sends (conflict confirmed)</label></li>
+          <li><label><input type="checkbox" data-check="conflict-browser-zoom"> In a browser, Ctrl+= / Ctrl+- no longer zoom (conflict confirmed)</label></li>
+          <li><label><input type="checkbox" data-check="ptt-in-other-apps"> Push-to-talk still registers while another app is focused</label></li>
+        </ul>
+      </details>
+      <ol id="hotkey-log" class="log"></ol>
+    </section>
+
+    <section>
+      <h2>4 · FQA PDF after each interview</h2>
+      <p class="muted">Renders a sample finished interview (code, screenshot, Hindi and Chinese text) to <code id="fqa-dir"></code></p>
+      <div class="row">
+        <button id="fqa-make">Generate sample PDF</button>
+        <button id="fqa-open-folder">Open FQA folder</button>
+      </div>
+      <div id="fqa-result" class="result"></div>
+    </section>
+  </main>
+</body>
+</html>

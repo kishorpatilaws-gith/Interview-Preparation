@@ -1,0 +1,26 @@
+{
+  "name": "@interview-assistance/server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Accounts, model access and usage limits for the InterviewAssistance desktop app",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/server.js",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "test": "node --import tsx --test test/*.test.ts",
+    "admin": "tsx src/admin.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.5",
+    "@interview-assistance/llm": "*",
+    "hono": "4.13.13"
+  }
+}

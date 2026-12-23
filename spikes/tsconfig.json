@@ -1,0 +1,15 @@
+{
+  // Electron main + preload, and the Node CLI spikes. Emits CommonJS.
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": "src",
+    "outDir": "dist",
+    "strict": true,
+    "types": ["node"],
+    "skipLibCheck": true,
+    "sourceMap": true
+  },
+  "include": ["src/main", "src/preload", "src/common", "src/llm", "src/shared"]
+}

@@ -1,0 +1,15 @@
+{
+  // Consumed as TypeScript source: bundled into the desktop app, run by tsx or bundled by esbuild on the server.
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true
+  },
+  "include": ["src"]
+}
